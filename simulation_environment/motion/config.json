@@ -1,0 +1,1114 @@
+{
+  "simulation_environment": {
+    "phantom": {
+      "image_shape": [
+        160,
+        160,
+        160
+      ],
+      "voxel_size_mm": [
+        2,
+        2,
+        2
+      ],
+      "grid_center_mm": [
+        0,
+        0,
+        0
+      ],
+      "rotation_center_mm": [
+        0,
+        0,
+        0
+      ],
+      "orientation": "RAS+",
+      "shepp_logan": {
+        "activity": "data/shepp_logan/shepp_logan_3d_activity.nii.gz",
+        "attenuation": "data/shepp_logan/shepp_logan_3d_mu_per_mm.nii.gz",
+        "target_support_ml": 1200
+      },
+      "brainweb": {
+        "subject": 4,
+        "labels": "data/brainweb/subject_04.bin.gz",
+        "activity": "data/brainweb/subject_04_activity.nii.gz",
+        "attenuation": "data/brainweb/subject_04_mu_per_mm.nii.gz",
+        "source_label_shape_zyx": [
+          362,
+          434,
+          362
+        ],
+        "source_label_spacing_mm": 0.5,
+        "scanner_placement_ras_mm": [
+          0,
+          0,
+          14
+        ]
+      },
+      "image_origin_convention": "center of voxel [0, 0, 0]; origin = grid center minus (shape - 1) * spacing / 2",
+      "rotation_convention": "active reference-to-scanner transform; extrinsic xyz Euler angles in degrees"
+    },
+    "scanner": {
+      "model": "vision600",
+      "inner_radius_mm": 410.0,
+      "interaction_depth_mm": 7.0,
+      "num_sides": 38,
+      "endpoints_per_side": 20,
+      "lor_spacing_mm": 3.2,
+      "num_rings": 80,
+      "rings_per_row": 10,
+      "axial_center_extent_mm": 260.0,
+      "max_ring_difference": 79,
+      "radial_bins": 520,
+      "span": 1,
+      "angular_mashing": 1,
+      "tof": false,
+      "sinogram_axis_order": "VRP"
+    },
+    "simulation": {
+      "reference_true_rate_counts_per_s": 300000,
+      "frame_durations_s": [
+        0.1,
+        0.5,
+        1,
+        2,
+        5
+      ],
+      "count_validation": {
+        "frame_durations_s": [
+          0.1,
+          0.5,
+          1,
+          5,
+          10,
+          30,
+          600
+        ],
+        "pool_width": 4,
+        "representative_oblique_ring_difference": 8
+      },
+      "seed": 20261229,
+      "maximum_translation_norm_mm": 20,
+      "maximum_net_rotation_deg": 15,
+      "validation_translation_mm": 6,
+      "validation_rotation_deg": 5,
+      "physics": {
+        "fully_3d": true,
+        "oblique_lors": true,
+        "attenuation": false,
+        "scatter": false,
+        "random": false,
+        "tof": false,
+        "poisson": true,
+        "detector_resolution": false
+      }
+    }
+  },
+  "temporal_sampling_s": 0.1,
+  "gif_sampling_s": 0.5,
+  "gif_playback_rate": 4,
+  "gif_final_hold_s": 0.6,
+  "rotation_center_ras_mm": [
+    0,
+    0,
+    0
+  ],
+  "scenarios": {
+    "sudden": {
+      "source": "data/simulated/shepp_motion_detection_preview/sudden_keyframes.json",
+      "archived_csv": "data/simulated/shepp_motion_detection_preview/sudden_motion.csv",
+      "archived_gif": "data/simulated/shepp_motion_detection_preview/sudden_slices.gif",
+      "seed": 42,
+      "provenance": "restored archived keyframes",
+      "duration_s": 60.0,
+      "keyframes": [
+        {
+          "time_s": 0.0,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 39.86241774801468,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 40.36241774801468,
+          "translation_mm": [
+            4,
+            0,
+            13
+          ],
+          "rotation_deg": [
+            6,
+            0,
+            0
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 60,
+          "translation_mm": [
+            4,
+            0,
+            13
+          ],
+          "rotation_deg": [
+            6,
+            0,
+            0
+          ],
+          "interpolation": "smooth"
+        }
+      ],
+      "stationary_intervals": [
+        {
+          "start_s": 0.0,
+          "end_s": 39.86241774801468
+        },
+        {
+          "start_s": 40.36241774801468,
+          "end_s": 60
+        }
+      ],
+      "motion_onset_s": 39.86241774801468,
+      "motion_termination_s": 40.36241774801468,
+      "intervals": [
+        {
+          "start_s": 0.0,
+          "stop_s": 39.86241774801468,
+          "state": "stationary"
+        },
+        {
+          "start_s": 39.86241774801468,
+          "stop_s": 40.36241774801468,
+          "state": "smooth"
+        },
+        {
+          "start_s": 40.36241774801468,
+          "stop_s": 60,
+          "state": "stationary"
+        }
+      ]
+    },
+    "gradual": {
+      "source": "data/simulated/shepp_motion_detection_preview/gradual_keyframes.json",
+      "archived_csv": "data/simulated/shepp_motion_detection_preview/gradual_motion.csv",
+      "archived_gif": "data/simulated/shepp_motion_detection_preview/gradual_slices.gif",
+      "seed": 42,
+      "provenance": "restored archived keyframes",
+      "duration_s": 60.0,
+      "keyframes": [
+        {
+          "time_s": 0.0,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 60,
+          "translation_mm": [
+            4,
+            0,
+            13
+          ],
+          "rotation_deg": [
+            6,
+            0,
+            0
+          ],
+          "interpolation": "smooth"
+        }
+      ],
+      "stationary_intervals": [],
+      "motion_onset_s": 0.0,
+      "motion_termination_s": 60,
+      "intervals": [
+        {
+          "start_s": 0.0,
+          "stop_s": 60,
+          "state": "smooth"
+        }
+      ]
+    },
+    "complex": {
+      "source": "data/simulated/shepp_motion_detection_random_preview/random_keyframes.json",
+      "archived_csv": "data/simulated/shepp_motion_detection_random_preview/random_motion.csv",
+      "archived_gif": "data/simulated/shepp_motion_detection_random_preview/random_slices.gif",
+      "seed": 42,
+      "provenance": "restored archived keyframes",
+      "duration_s": 60.0,
+      "keyframes": [
+        {
+          "time_s": 0.0,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 9.224788145395488,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 10.138170639819789,
+          "translation_mm": [
+            2.9065810287057414,
+            3.6429118591713956,
+            -7.55657649340476
+          ],
+          "rotation_deg": [
+            1.2601318954409115,
+            -3.1010788581307502,
+            -0.19902008597082635
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 20.32750872209501,
+          "translation_mm": [
+            2.9065810287057414,
+            3.6429118591713956,
+            -7.55657649340476
+          ],
+          "rotation_deg": [
+            1.2601318954409115,
+            -3.1010788581307502,
+            -0.19902008597082635
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 20.8094173501471,
+          "translation_mm": [
+            2.9065810287057414,
+            3.6429118591713956,
+            -7.55657649340476
+          ],
+          "rotation_deg": [
+            1.313811528972446,
+            -2.1829454736161513,
+            0.17929492201999614
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 32.824188146369416,
+          "translation_mm": [
+            2.9065810287057414,
+            3.6429118591713956,
+            -7.55657649340476
+          ],
+          "rotation_deg": [
+            1.313811528972446,
+            -2.1829454736161513,
+            0.17929492201999614
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 33.720748707030516,
+          "translation_mm": [
+            2.9065810287057414,
+            3.6429118591713956,
+            -7.55657649340476
+          ],
+          "rotation_deg": [
+            6.267169396920703,
+            -2.4261654305386116,
+            -1.061798129890534
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 37.92573695240529,
+          "translation_mm": [
+            2.9065810287057414,
+            3.6429118591713956,
+            -7.55657649340476
+          ],
+          "rotation_deg": [
+            6.267169396920703,
+            -2.4261654305386116,
+            -1.061798129890534
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 38.717261429026514,
+          "translation_mm": [
+            -1.116218570700029,
+            0.3357190210140031,
+            -2.5571973552721268
+          ],
+          "rotation_deg": [
+            6.267169396920703,
+            -2.4261654305386116,
+            -1.061798129890534
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 49.81733486765485,
+          "translation_mm": [
+            -1.116218570700029,
+            0.3357190210140031,
+            -2.5571973552721268
+          ],
+          "rotation_deg": [
+            6.267169396920703,
+            -2.4261654305386116,
+            -1.061798129890534
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 50.36207054719699,
+          "translation_mm": [
+            0.5488226007790686,
+            0.0197483941411708,
+            -2.955444589480156
+          ],
+          "rotation_deg": [
+            6.267169396920703,
+            -2.4261654305386116,
+            -1.061798129890534
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 60,
+          "translation_mm": [
+            0.5488226007790686,
+            0.0197483941411708,
+            -2.955444589480156
+          ],
+          "rotation_deg": [
+            6.267169396920703,
+            -2.4261654305386116,
+            -1.061798129890534
+          ],
+          "interpolation": "smooth"
+        }
+      ],
+      "stationary_intervals": [
+        {
+          "start_s": 0.0,
+          "end_s": 9.224788145395488
+        },
+        {
+          "start_s": 10.138170639819789,
+          "end_s": 20.32750872209501
+        },
+        {
+          "start_s": 20.8094173501471,
+          "end_s": 32.824188146369416
+        },
+        {
+          "start_s": 33.720748707030516,
+          "end_s": 37.92573695240529
+        },
+        {
+          "start_s": 38.717261429026514,
+          "end_s": 49.81733486765485
+        },
+        {
+          "start_s": 50.36207054719699,
+          "end_s": 60
+        }
+      ],
+      "motion_onset_s": 9.224788145395488,
+      "motion_termination_s": 50.36207054719699,
+      "intervals": [
+        {
+          "start_s": 0.0,
+          "stop_s": 9.224788145395488,
+          "state": "stationary"
+        },
+        {
+          "start_s": 9.224788145395488,
+          "stop_s": 10.138170639819789,
+          "state": "smooth"
+        },
+        {
+          "start_s": 10.138170639819789,
+          "stop_s": 20.32750872209501,
+          "state": "stationary"
+        },
+        {
+          "start_s": 20.32750872209501,
+          "stop_s": 20.8094173501471,
+          "state": "smooth"
+        },
+        {
+          "start_s": 20.8094173501471,
+          "stop_s": 32.824188146369416,
+          "state": "stationary"
+        },
+        {
+          "start_s": 32.824188146369416,
+          "stop_s": 33.720748707030516,
+          "state": "smooth"
+        },
+        {
+          "start_s": 33.720748707030516,
+          "stop_s": 37.92573695240529,
+          "state": "stationary"
+        },
+        {
+          "start_s": 37.92573695240529,
+          "stop_s": 38.717261429026514,
+          "state": "smooth"
+        },
+        {
+          "start_s": 38.717261429026514,
+          "stop_s": 49.81733486765485,
+          "state": "stationary"
+        },
+        {
+          "start_s": 49.81733486765485,
+          "stop_s": 50.36207054719699,
+          "state": "smooth"
+        },
+        {
+          "start_s": 50.36207054719699,
+          "stop_s": 60,
+          "state": "stationary"
+        }
+      ]
+    },
+    "sudden_step_combined": {
+      "source": "data/simulated/shepp_combined_step_60s_300k/metadata.json",
+      "seed": 42,
+      "provenance": "restored archived motion",
+      "duration_s": 60.0,
+      "keyframes": [
+        {
+          "time_s": 0.0,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 30.0,
+          "translation_mm": [
+            4.0,
+            0.0,
+            13.0
+          ],
+          "rotation_deg": [
+            6.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "step"
+        },
+        {
+          "time_s": 60.0,
+          "translation_mm": [
+            4.0,
+            0.0,
+            13.0
+          ],
+          "rotation_deg": [
+            6.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "smooth"
+        }
+      ],
+      "stationary_intervals": [
+        {
+          "start_s": 0.0,
+          "end_s": 30.0
+        },
+        {
+          "start_s": 30.0,
+          "end_s": 60.0
+        }
+      ],
+      "motion_onset_s": 30.0,
+      "motion_termination_s": 30.0,
+      "intervals": [
+        {
+          "start_s": 0.0,
+          "stop_s": 30.0,
+          "state": "held_until_step"
+        },
+        {
+          "start_s": 30.0,
+          "stop_s": 60.0,
+          "state": "stationary"
+        }
+      ]
+    },
+    "sudden_step_rotation": {
+      "source": "data/simulated/shepp_rx6deg_step_60s_300k/metadata.json",
+      "seed": 42,
+      "provenance": "restored archived motion",
+      "duration_s": 60.0,
+      "keyframes": [
+        {
+          "time_s": 0.0,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 30.0,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            6.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "step"
+        },
+        {
+          "time_s": 60.0,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            6.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "smooth"
+        }
+      ],
+      "stationary_intervals": [
+        {
+          "start_s": 0.0,
+          "end_s": 30.0
+        },
+        {
+          "start_s": 30.0,
+          "end_s": 60.0
+        }
+      ],
+      "motion_onset_s": 30.0,
+      "motion_termination_s": 30.0,
+      "intervals": [
+        {
+          "start_s": 0.0,
+          "stop_s": 30.0,
+          "state": "held_until_step"
+        },
+        {
+          "start_s": 30.0,
+          "stop_s": 60.0,
+          "state": "stationary"
+        }
+      ]
+    },
+    "gradual_translation": {
+      "source": "data/simulated/shepp_1d_gradual_8mm/metadata.json",
+      "seed": 0,
+      "provenance": "restored archived motion",
+      "duration_s": 12.0,
+      "keyframes": [
+        {
+          "time_s": 0,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 12.0,
+          "translation_mm": [
+            8.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "smooth"
+        }
+      ],
+      "stationary_intervals": [],
+      "motion_onset_s": 0,
+      "motion_termination_s": 12.0,
+      "intervals": [
+        {
+          "start_s": 0,
+          "stop_s": 12.0,
+          "state": "smooth"
+        }
+      ]
+    },
+    "gradual_rotation_6deg": {
+      "source": "data/simulated/shepp_rotation_6deg/metadata.json",
+      "seed": 0,
+      "provenance": "restored archived motion",
+      "duration_s": 12.0,
+      "keyframes": [
+        {
+          "time_s": 0,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 12.0,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            6.0
+          ],
+          "interpolation": "smooth"
+        }
+      ],
+      "stationary_intervals": [],
+      "motion_onset_s": 0,
+      "motion_termination_s": 12.0,
+      "intervals": [
+        {
+          "start_s": 0,
+          "stop_s": 12.0,
+          "state": "smooth"
+        }
+      ]
+    },
+    "gradual_rotation_15deg": {
+      "source": "data/simulated/shepp_rotation_15deg/metadata.json",
+      "seed": 0,
+      "provenance": "restored archived motion",
+      "duration_s": 12.0,
+      "keyframes": [
+        {
+          "time_s": 0,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 12.0,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            15.0
+          ],
+          "interpolation": "smooth"
+        }
+      ],
+      "stationary_intervals": [],
+      "motion_onset_s": 0,
+      "motion_termination_s": 12.0,
+      "intervals": [
+        {
+          "start_s": 0,
+          "stop_s": 12.0,
+          "state": "smooth"
+        }
+      ]
+    },
+    "complex_keyframed_6s": {
+      "source": "data/simulated/shepp_keyframed_v2/metadata.json",
+      "seed": 0,
+      "provenance": "restored archived motion",
+      "duration_s": 6.0,
+      "keyframes": [
+        {
+          "time_s": 0,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 1,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 3,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            12
+          ],
+          "interpolation": "linear"
+        },
+        {
+          "time_s": 4,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            12
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 6,
+          "translation_mm": [
+            4,
+            -2,
+            1
+          ],
+          "rotation_deg": [
+            0,
+            0,
+            3
+          ],
+          "interpolation": "smooth"
+        }
+      ],
+      "stationary_intervals": [
+        {
+          "start_s": 0,
+          "end_s": 1
+        },
+        {
+          "start_s": 3,
+          "end_s": 4
+        }
+      ],
+      "motion_onset_s": 1,
+      "motion_termination_s": 6,
+      "intervals": [
+        {
+          "start_s": 0,
+          "stop_s": 1,
+          "state": "stationary"
+        },
+        {
+          "start_s": 1,
+          "stop_s": 3,
+          "state": "linear"
+        },
+        {
+          "start_s": 3,
+          "stop_s": 4,
+          "state": "stationary"
+        },
+        {
+          "start_s": 4,
+          "stop_s": 6,
+          "state": "smooth"
+        }
+      ]
+    },
+    "sudden_step_translation": {
+      "source": "data/simulated/shepp_combined_step_60s_300k/metadata.json",
+      "seed": 42,
+      "provenance": "derived control, archived combined step with rotation removed",
+      "duration_s": 60.0,
+      "keyframes": [
+        {
+          "time_s": 0.0,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 30.0,
+          "translation_mm": [
+            4.0,
+            0.0,
+            13.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "step"
+        },
+        {
+          "time_s": 60.0,
+          "translation_mm": [
+            4.0,
+            0.0,
+            13.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "smooth"
+        }
+      ],
+      "stationary_intervals": [
+        {
+          "start_s": 0.0,
+          "end_s": 30.0
+        },
+        {
+          "start_s": 30.0,
+          "end_s": 60.0
+        }
+      ],
+      "motion_onset_s": 30.0,
+      "motion_termination_s": 30.0,
+      "intervals": [
+        {
+          "start_s": 0.0,
+          "stop_s": 30.0,
+          "state": "held_until_step"
+        },
+        {
+          "start_s": 30.0,
+          "stop_s": 60.0,
+          "state": "stationary"
+        }
+      ]
+    }
+  },
+  "complex_episodes": [
+    {
+      "kind": "mixed",
+      "start_s": 9.224788145395488,
+      "stop_s": 10.138170639819789,
+      "translation_change_mm": [
+        2.9065810287057414,
+        3.6429118591713956,
+        -7.55657649340476
+      ],
+      "rotation_change_rotvec_deg": [
+        1.2544371040199693,
+        -3.1031382245262584,
+        -0.16486177172239083
+      ],
+      "translation_magnitude_mm": 8.878111758183781,
+      "rotation_magnitude_deg": 3.3511578136867013
+    },
+    {
+      "kind": "small_rotation",
+      "start_s": 20.32750872209501,
+      "stop_s": 20.8094173501471,
+      "translation_change_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_change_rotvec_deg": [
+        0.053781288515499265,
+        0.9181257629802164,
+        0.3807812994257501
+      ],
+      "translation_magnitude_mm": 0.0,
+      "rotation_magnitude_deg": 0.99541033832021
+    },
+    {
+      "kind": "large_rotation",
+      "start_s": 32.824188146369416,
+      "stop_s": 33.720748707030516,
+      "translation_change_mm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "rotation_change_rotvec_deg": [
+        4.94740224181949,
+        -0.28118103388511295,
+        -1.041138548727025
+      ],
+      "translation_magnitude_mm": 0.0,
+      "rotation_magnitude_deg": 5.063577904389606
+    },
+    {
+      "kind": "large_translation",
+      "start_s": 37.92573695240529,
+      "stop_s": 38.717261429026514,
+      "translation_change_mm": [
+        -4.02279959940577,
+        -3.3071928381573925,
+        4.999379138132634
+      ],
+      "rotation_change_rotvec_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "translation_magnitude_mm": 7.219018828936144,
+      "rotation_magnitude_deg": 0.0
+    },
+    {
+      "kind": "small_translation",
+      "start_s": 49.81733486765485,
+      "stop_s": 50.36207054719699,
+      "translation_change_mm": [
+        1.6650411714790976,
+        -0.3159706268728323,
+        -0.39824723420802927
+      ],
+      "rotation_change_rotvec_deg": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "translation_magnitude_mm": 1.7409194120697378,
+      "rotation_magnitude_deg": 0.0
+    }
+  ],
+  "animations": {
+    "shepp_logan_sudden.gif": {
+      "supplied_frames": 127,
+      "encoded_frames": 127,
+      "playback_ms": 15030
+    },
+    "shepp_logan_gradual.gif": {
+      "supplied_frames": 121,
+      "encoded_frames": 121,
+      "playback_ms": 15000
+    },
+    "shepp_logan_complex.gif": {
+      "supplied_frames": 151,
+      "encoded_frames": 151,
+      "playback_ms": 15110
+    },
+    "brainweb_sudden.gif": {
+      "supplied_frames": 127,
+      "encoded_frames": 127,
+      "playback_ms": 15030
+    },
+    "brainweb_gradual.gif": {
+      "supplied_frames": 121,
+      "encoded_frames": 121,
+      "playback_ms": 15000
+    },
+    "brainweb_complex.gif": {
+      "supplied_frames": 151,
+      "encoded_frames": 151,
+      "playback_ms": 15110
+    }
+  }
+}

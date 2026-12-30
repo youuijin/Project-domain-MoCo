@@ -1,0 +1,173 @@
+{
+  "environment": {
+    "phantom": {
+      "image_shape": [
+        160,
+        160,
+        160
+      ],
+      "voxel_size_mm": [
+        2,
+        2,
+        2
+      ],
+      "grid_center_mm": [
+        0,
+        0,
+        0
+      ],
+      "rotation_center_mm": [
+        0,
+        0,
+        0
+      ],
+      "orientation": "RAS+",
+      "shepp_logan": {
+        "activity": "data/shepp_logan/shepp_logan_3d_activity.nii.gz",
+        "attenuation": "data/shepp_logan/shepp_logan_3d_mu_per_mm.nii.gz",
+        "target_support_ml": 1200
+      },
+      "brainweb": {
+        "subject": 4,
+        "labels": "data/brainweb/subject_04.bin.gz",
+        "activity": "data/brainweb/subject_04_activity.nii.gz",
+        "attenuation": "data/brainweb/subject_04_mu_per_mm.nii.gz",
+        "source_label_shape_zyx": [
+          362,
+          434,
+          362
+        ],
+        "source_label_spacing_mm": 0.5,
+        "scanner_placement_ras_mm": [
+          0,
+          0,
+          14
+        ]
+      },
+      "image_origin_convention": "center of voxel [0, 0, 0]; origin = grid center minus (shape - 1) * spacing / 2",
+      "rotation_convention": "active reference-to-scanner transform; extrinsic xyz Euler angles in degrees"
+    },
+    "scanner": {
+      "model": "vision600",
+      "inner_radius_mm": 410.0,
+      "interaction_depth_mm": 7.0,
+      "num_sides": 38,
+      "endpoints_per_side": 20,
+      "lor_spacing_mm": 3.2,
+      "num_rings": 80,
+      "rings_per_row": 10,
+      "axial_center_extent_mm": 260.0,
+      "max_ring_difference": 79,
+      "radial_bins": 520,
+      "span": 1,
+      "angular_mashing": 1,
+      "tof": false,
+      "sinogram_axis_order": "VRP"
+    },
+    "simulation": {
+      "reference_true_rate_counts_per_s": 300000,
+      "frame_durations_s": [
+        0.1,
+        0.5,
+        1,
+        2,
+        5
+      ],
+      "count_validation": {
+        "frame_durations_s": [
+          0.1,
+          0.5,
+          1,
+          5,
+          10,
+          30,
+          600
+        ],
+        "pool_width": 4,
+        "representative_oblique_ring_difference": 8
+      },
+      "seed": 20261229,
+      "maximum_translation_norm_mm": 20,
+      "maximum_net_rotation_deg": 15,
+      "validation_translation_mm": 6,
+      "validation_rotation_deg": 5,
+      "physics": {
+        "fully_3d": true,
+        "oblique_lors": true,
+        "attenuation": false,
+        "scatter": false,
+        "random": false,
+        "tof": false,
+        "poisson": true,
+        "detector_resolution": false
+      }
+    }
+  },
+  "seed": 2027010308,
+  "primary_settings": {
+    "reg_method": "lbfgs",
+    "metric": "ncc",
+    "reg_init": "centroid",
+    "coarse_budget": 43,
+    "fine_budget": 57,
+    "projection_optimizer": "lbfgs",
+    "projection_budget": 100,
+    "subsets": 2,
+    "osem_iterations": 2,
+    "lowres_iterations": 2,
+    "dense_budget": 22,
+    "bp_prefilter_mm": 2.0,
+    "mlem_iterations": 2,
+    "lowres_primary_spacing": 3
+  },
+  "reference_true_count": 9000000,
+  "repetitions": 5,
+  "pilot_counts": [
+    30000,
+    300000,
+    1500000
+  ],
+  "hardware": {
+    "shepp_logan": {
+      "case": "shepp_logan",
+      "gpu": "NVIDIA RTX A6000",
+      "cuda_visible_devices": "2",
+      "gpu_snapshot_index_utilization_pct_used_total_mib": [
+        "0, 100, 31852, 49140",
+        "1, 100, 34472, 49140",
+        "2, 51, 4015, 49140",
+        "3, 100, 34598, 49140"
+      ],
+      "backend": "CuPy CUDA",
+      "dtype": "float32 volume; float64 count totals",
+      "scanner_setup_s": 0.28675325587391853,
+      "simulation_cache_setup_s": 2.1956192813813686,
+      "warmup_s": 0.009922608733177185,
+      "thread_limit": 2
+    },
+    "brainweb": {
+      "case": "brainweb",
+      "gpu": "NVIDIA RTX A6000",
+      "cuda_visible_devices": "2",
+      "gpu_snapshot_index_utilization_pct_used_total_mib": [
+        "0, 100, 26520, 49140",
+        "1, 100, 34472, 49140",
+        "2, 57, 7529, 49140",
+        "3, 100, 34598, 49140"
+      ],
+      "backend": "CuPy CUDA",
+      "dtype": "float32 volume; float64 count totals",
+      "scanner_setup_s": 0.29800447821617126,
+      "simulation_cache_setup_s": 2.204145558178425,
+      "warmup_s": 0.009904470294713974,
+      "thread_limit": 2
+    }
+  },
+  "controlled_background_fraction": 0.002,
+  "pilot_only": true,
+  "matched_trials": 336,
+  "completed_cases": [
+    "shepp_logan",
+    "brainweb"
+  ]
+}

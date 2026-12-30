@@ -1,0 +1,26 @@
+{
+  "counts": [
+    30000,
+    300000,
+    1500000
+  ],
+  "primary": [
+    16,
+    6,
+    8,
+    5
+  ],
+  "training_poses": [
+    48,
+    96
+  ],
+  "validation_poses": 16,
+  "seed": 72027,
+  "independent_reference_seed": 62040,
+  "loop_depths": [
+    1,
+    2,
+    3,
+    4
+  ]
+}

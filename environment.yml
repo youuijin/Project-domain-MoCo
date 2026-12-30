@@ -1,0 +1,14 @@
+name: projection-moco
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10
+  - parallelproj=1.10.2
+  - array-api-compat
+  - numpy
+  - scipy
+  - nibabel
+  - pillow>=10.1
+  - pip
+  - pip:
+      - brainweb==1.7.0

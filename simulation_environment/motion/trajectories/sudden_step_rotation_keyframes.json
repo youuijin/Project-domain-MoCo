@@ -1,0 +1,44 @@
+[
+  {
+    "time_s": 0.0,
+    "translation_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "interpolation": "smooth"
+  },
+  {
+    "time_s": 30.0,
+    "translation_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation_deg": [
+      6.0,
+      0.0,
+      0.0
+    ],
+    "interpolation": "step"
+  },
+  {
+    "time_s": 60.0,
+    "translation_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation_deg": [
+      6.0,
+      0.0,
+      0.0
+    ],
+    "interpolation": "smooth"
+  }
+]

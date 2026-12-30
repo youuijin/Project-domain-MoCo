@@ -1,0 +1,17 @@
+{
+  "model": "vision600",
+  "inner_radius_mm": 410.0,
+  "interaction_depth_mm": 7.0,
+  "num_sides": 38,
+  "endpoints_per_side": 20,
+  "lor_spacing_mm": 3.2,
+  "num_rings": 80,
+  "rings_per_row": 10,
+  "axial_center_extent_mm": 260.0,
+  "max_ring_difference": 79,
+  "radial_bins": 520,
+  "span": 1,
+  "angular_mashing": 1,
+  "tof": false,
+  "sinogram_axis_order": "VRP"
+}

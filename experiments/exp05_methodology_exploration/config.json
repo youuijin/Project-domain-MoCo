@@ -1,0 +1,15 @@
+{
+  "seed": 5102027,
+  "counts": [
+    30000,
+    300000,
+    1500000
+  ],
+  "train_poses": 34,
+  "validation_poses": 10,
+  "cpu_torch": "2.15.0",
+  "torch_cuda": false,
+  "projector_gpu": "NVIDIA RTX A6000",
+  "scope": "two phantom-specific compact pilot",
+  "shared_replay_count": 16
+}

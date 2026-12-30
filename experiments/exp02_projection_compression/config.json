@@ -1,0 +1,147 @@
+{
+  "simulation_environment": {
+    "phantom": {
+      "image_shape": [
+        160,
+        160,
+        160
+      ],
+      "voxel_size_mm": [
+        2,
+        2,
+        2
+      ],
+      "grid_center_mm": [
+        0,
+        0,
+        0
+      ],
+      "rotation_center_mm": [
+        0,
+        0,
+        0
+      ],
+      "orientation": "RAS+",
+      "shepp_logan": {
+        "activity": "data/shepp_logan/shepp_logan_3d_activity.nii.gz",
+        "attenuation": "data/shepp_logan/shepp_logan_3d_mu_per_mm.nii.gz",
+        "target_support_ml": 1200
+      },
+      "brainweb": {
+        "subject": 4,
+        "labels": "data/brainweb/subject_04.bin.gz",
+        "activity": "data/brainweb/subject_04_activity.nii.gz",
+        "attenuation": "data/brainweb/subject_04_mu_per_mm.nii.gz",
+        "source_label_shape_zyx": [
+          362,
+          434,
+          362
+        ],
+        "source_label_spacing_mm": 0.5,
+        "scanner_placement_ras_mm": [
+          0,
+          0,
+          14
+        ]
+      },
+      "image_origin_convention": "center of voxel [0, 0, 0]; origin = grid center minus (shape - 1) * spacing / 2",
+      "rotation_convention": "active reference-to-scanner transform; extrinsic xyz Euler angles in degrees"
+    },
+    "scanner": {
+      "model": "vision600",
+      "inner_radius_mm": 410.0,
+      "interaction_depth_mm": 7.0,
+      "num_sides": 38,
+      "endpoints_per_side": 20,
+      "lor_spacing_mm": 3.2,
+      "num_rings": 80,
+      "rings_per_row": 10,
+      "axial_center_extent_mm": 260.0,
+      "max_ring_difference": 79,
+      "radial_bins": 520,
+      "span": 1,
+      "angular_mashing": 1,
+      "tof": false,
+      "sinogram_axis_order": "VRP"
+    },
+    "simulation": {
+      "reference_true_rate_counts_per_s": 300000,
+      "frame_durations_s": [
+        0.1,
+        0.5,
+        1,
+        2,
+        5
+      ],
+      "count_validation": {
+        "frame_durations_s": [
+          0.1,
+          0.5,
+          1,
+          5,
+          10,
+          30,
+          600
+        ],
+        "pool_width": 4,
+        "representative_oblique_ring_difference": 8
+      },
+      "seed": 20261229,
+      "maximum_translation_norm_mm": 20,
+      "maximum_net_rotation_deg": 15,
+      "validation_translation_mm": 6,
+      "validation_rotation_deg": 5,
+      "physics": {
+        "fully_3d": true,
+        "oblique_lors": true,
+        "attenuation": false,
+        "scatter": false,
+        "random": false,
+        "tof": false,
+        "poisson": true,
+        "detector_resolution": false
+      }
+    }
+  },
+  "seed": 2027010202,
+  "source_trajectory": "simulation_environment/motion/natural/config.json",
+  "reference_count": 300000,
+  "counts": [
+    30000,
+    300000,
+    1500000
+  ],
+  "controlled_background_fraction": 0.002,
+  "jacobian_step_mm_deg": 0.5,
+  "parameter_scales_mm_deg": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "support": "valid physical detector pairs; no seam wrapping",
+  "full_case_summaries": {
+    "shepp_logan": {
+      "case": "shepp_logan",
+      "status": "PASS",
+      "precompute_s": 45.818821869790554,
+      "selected_local_representation": "combined",
+      "local_persistent_bytes": 144508000,
+      "shared_bank_elapsed_s": 24.17453795298934,
+      "shared_bank_precompute_s": 1.1403772421181202,
+      "shared_bank_candidates": 33
+    },
+    "brainweb": {
+      "case": "brainweb",
+      "status": "PASS",
+      "precompute_s": 46.38539371266961,
+      "selected_local_representation": "combined",
+      "local_persistent_bytes": 144508000,
+      "shared_bank_elapsed_s": 28.071829065680504,
+      "shared_bank_precompute_s": 0.8769123777747154,
+      "shared_bank_candidates": 33
+    }
+  }
+}

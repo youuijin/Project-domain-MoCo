@@ -1,0 +1,51 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+/.idea/
+/.vscode/
+
+# Phantom downloads and acquisition data
+/data/*
+!/data/.gitkeep
+
+# Historical snapshots and reference papers
+/archive/
+/*.pdf
+
+# Simulation entry points, documentation, and motion inputs
+/simulation_environment/*
+!/simulation_environment/*.py
+!/simulation_environment/README.md
+!/simulation_environment/reports/
+/simulation_environment/reports/*
+!/simulation_environment/reports/*.md
+!/simulation_environment/motion/
+/simulation_environment/motion/*
+!/simulation_environment/motion/config.json
+!/simulation_environment/motion/natural/
+/simulation_environment/motion/natural/*
+!/simulation_environment/motion/natural/config.json
+!/simulation_environment/motion/trajectories/
+/simulation_environment/motion/trajectories/*
+!/simulation_environment/motion/trajectories/*_keyframes.json
+
+# Experiment source and inputs. Keep generated run directories local.
+/experiments/**/*
+!/experiments/**/
+!/experiments/**/*.py
+!/experiments/**/*.cu
+!/experiments/*/config.json
+!/experiments/motion_correction_baselines/*_motion.json
+!/experiments/*/report.md
+!/experiments/exp00_detectability/pooling_sweep/*.md
+!/experiments/exp00_detectability/followup/followup_report.md
+/experiments/**/results/
+/experiments/**/__pycache__/
+
+# Project notes
+/reports/**/*
+!/reports/**/
+!/reports/**/*.md

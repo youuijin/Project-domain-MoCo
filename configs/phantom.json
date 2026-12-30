@@ -1,0 +1,47 @@
+{
+  "image_shape": [
+    160,
+    160,
+    160
+  ],
+  "voxel_size_mm": [
+    2,
+    2,
+    2
+  ],
+  "grid_center_mm": [
+    0,
+    0,
+    0
+  ],
+  "rotation_center_mm": [
+    0,
+    0,
+    0
+  ],
+  "orientation": "RAS+",
+  "shepp_logan": {
+    "activity": "data/shepp_logan/shepp_logan_3d_activity.nii.gz",
+    "attenuation": "data/shepp_logan/shepp_logan_3d_mu_per_mm.nii.gz",
+    "target_support_ml": 1200
+  },
+  "brainweb": {
+    "subject": 4,
+    "labels": "data/brainweb/subject_04.bin.gz",
+    "activity": "data/brainweb/subject_04_activity.nii.gz",
+    "attenuation": "data/brainweb/subject_04_mu_per_mm.nii.gz",
+    "source_label_shape_zyx": [
+      362,
+      434,
+      362
+    ],
+    "source_label_spacing_mm": 0.5,
+    "scanner_placement_ras_mm": [
+      0,
+      0,
+      14
+    ]
+  },
+  "image_origin_convention": "center of voxel [0, 0, 0]; origin = grid center minus (shape - 1) * spacing / 2",
+  "rotation_convention": "active reference-to-scanner transform; extrinsic xyz Euler angles in degrees"
+}

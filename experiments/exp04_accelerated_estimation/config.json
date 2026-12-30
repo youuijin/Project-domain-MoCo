@@ -1,0 +1,222 @@
+{
+  "environment": {
+    "phantom": {
+      "image_shape": [
+        160,
+        160,
+        160
+      ],
+      "voxel_size_mm": [
+        2,
+        2,
+        2
+      ],
+      "grid_center_mm": [
+        0,
+        0,
+        0
+      ],
+      "rotation_center_mm": [
+        0,
+        0,
+        0
+      ],
+      "orientation": "RAS+",
+      "shepp_logan": {
+        "activity": "data/shepp_logan/shepp_logan_3d_activity.nii.gz",
+        "attenuation": "data/shepp_logan/shepp_logan_3d_mu_per_mm.nii.gz",
+        "target_support_ml": 1200
+      },
+      "brainweb": {
+        "subject": 4,
+        "labels": "data/brainweb/subject_04.bin.gz",
+        "activity": "data/brainweb/subject_04_activity.nii.gz",
+        "attenuation": "data/brainweb/subject_04_mu_per_mm.nii.gz",
+        "source_label_shape_zyx": [
+          362,
+          434,
+          362
+        ],
+        "source_label_spacing_mm": 0.5,
+        "scanner_placement_ras_mm": [
+          0,
+          0,
+          14
+        ]
+      },
+      "image_origin_convention": "center of voxel [0, 0, 0]; origin = grid center minus (shape - 1) * spacing / 2",
+      "rotation_convention": "active reference-to-scanner transform; extrinsic xyz Euler angles in degrees"
+    },
+    "scanner": {
+      "model": "vision600",
+      "inner_radius_mm": 410.0,
+      "interaction_depth_mm": 7.0,
+      "num_sides": 38,
+      "endpoints_per_side": 20,
+      "lor_spacing_mm": 3.2,
+      "num_rings": 80,
+      "rings_per_row": 10,
+      "axial_center_extent_mm": 260.0,
+      "max_ring_difference": 79,
+      "radial_bins": 520,
+      "span": 1,
+      "angular_mashing": 1,
+      "tof": false,
+      "sinogram_axis_order": "VRP"
+    },
+    "simulation": {
+      "reference_true_rate_counts_per_s": 300000,
+      "frame_durations_s": [
+        0.1,
+        0.5,
+        1,
+        2,
+        5
+      ],
+      "count_validation": {
+        "frame_durations_s": [
+          0.1,
+          0.5,
+          1,
+          5,
+          10,
+          30,
+          600
+        ],
+        "pool_width": 4,
+        "representative_oblique_ring_difference": 8
+      },
+      "seed": 20261229,
+      "maximum_translation_norm_mm": 20,
+      "maximum_net_rotation_deg": 15,
+      "validation_translation_mm": 6,
+      "validation_rotation_deg": 5,
+      "physics": {
+        "fully_3d": true,
+        "oblique_lors": true,
+        "attenuation": false,
+        "scatter": false,
+        "random": false,
+        "tof": false,
+        "poisson": true,
+        "detector_resolution": false
+      }
+    }
+  },
+  "seed": 2027010404,
+  "counts": [
+    30000,
+    300000,
+    1500000
+  ],
+  "budgets": [
+    7,
+    14,
+    21,
+    35,
+    50,
+    75,
+    100,
+    200
+  ],
+  "time_caps_s": [
+    0.01,
+    0.03,
+    0.06,
+    0.1,
+    0.2
+  ],
+  "early_stop": {
+    "relative": 2e-06,
+    "update": 0.08,
+    "gradient": 3e-05,
+    "patience": 2
+  },
+  "feature_ridge": [
+    0.005,
+    0.025,
+    0.1
+  ],
+  "axial_midpoint_thresholds_mm": [
+    -40.0,
+    40.0
+  ],
+  "radial_distance_threshold_mm": 35.0,
+  "ring_difference_thresholds": [
+    -8,
+    9
+  ],
+  "angular_sectors": 4,
+  "adaptive_caps_s": [
+    0.06,
+    0.1,
+    0.2
+  ],
+  "hardware": {
+    "gpu": "NVIDIA RTX A6000",
+    "cuda_visible_devices": "2",
+    "omp_threads": "2",
+    "dtype": "float32 volume and float64 reductions"
+  },
+  "primary_paired_observations": 70,
+  "policies": {
+    "brainweb": {
+      "variant": "third_order",
+      "estimator": "ridge_005",
+      "indicator": "combined",
+      "threshold": 1.452175640137548,
+      "development_fraction": 0.3333333333333333,
+      "development_success": 1.0,
+      "optimizer": "analytic",
+      "adaptive_cap_s": 0.2,
+      "deterministic_feature_s": 20.101612608879805,
+      "noise_calibration_s": 0.7576770335435867,
+      "scanner_s": 0.30434550344944,
+      "reference_s": 1.4254474081099033,
+      "reference_metadata": {
+        "reference_observed": 9000974,
+        "reference_expected": 9000000,
+        "background_fraction": 0.0,
+        "sensitivity_mass": 9000974.466445314,
+        "sum_lambda": 9000974.466445314,
+        "measurement_scale_per_nominal_true": 1.0001082740494793,
+        "reference_simulation_s": 0.12984803318977356,
+        "reference_reconstruction_s": 1.4254474081099033,
+        "reference_jacobian_s": 16.77947085723281,
+        "reference_feature_precomputation_s": 20.626049172133207,
+        "reference_bp_s": 0.21790996938943863,
+        "oracle_bp_s": 1.3945276886224747,
+        "reused_oracle_feature_precomputation_s": 18.29489564523101
+      }
+    },
+    "shepp_logan": {
+      "variant": "axial",
+      "estimator": "ridge_005",
+      "indicator": "combined",
+      "threshold": 1.0964012421594205,
+      "development_fraction": 0.5,
+      "development_success": 0.6666666666666666,
+      "optimizer": "analytic",
+      "adaptive_cap_s": 0.2,
+      "deterministic_feature_s": 19.19758080691099,
+      "noise_calibration_s": 0.37259528785943985,
+      "scanner_s": 0.19091594219207764,
+      "reference_s": 1.3212266154587269,
+      "reference_metadata": {
+        "reference_observed": 8997550,
+        "reference_expected": 9000000,
+        "background_fraction": 0.0,
+        "sensitivity_mass": 8997549.86320195,
+        "sum_lambda": 8997549.86320195,
+        "measurement_scale_per_nominal_true": 0.9997277625779944,
+        "reference_simulation_s": 0.08203297853469849,
+        "reference_reconstruction_s": 1.3212266154587269,
+        "reference_jacobian_s": 16.789231702685356,
+        "reference_feature_precomputation_s": 20.660307113081217,
+        "reference_bp_s": 0.20727284252643585,
+        "oracle_bp_s": 0.9586885012686253,
+        "reused_oracle_feature_precomputation_s": 17.196210339665413
+      }
+    }
+  }
+}

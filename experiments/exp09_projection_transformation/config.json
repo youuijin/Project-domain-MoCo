@@ -1,0 +1,53 @@
+{
+  "scanner": "existing Vision 600 non-TOF",
+  "coarse_grid": {
+    "theta_samples": 144,
+    "radial_mm": 2.0,
+    "axial_mm": 3.0,
+    "slope": 0.035
+  },
+  "fine_grid": {
+    "theta_samples": 288,
+    "radial_mm": 1.0,
+    "axial_mm": 1.5,
+    "slope": 0.0175
+  },
+  "reconstructed_reference_outer_grid": {
+    "theta_samples": 144,
+    "radial_mm": 3.0,
+    "axial_mm": 4.0,
+    "slope": 0.04
+  },
+  "counts": [
+    30000,
+    300000,
+    1500000
+  ],
+  "matched_uniform_background_fraction": 0.002,
+  "stop_limit_s": 7200,
+  "derivative_step_mm_or_deg": 0.25,
+  "validation_seed": 920717,
+  "stages": {
+    "small": true,
+    "vision": true,
+    "fine": true,
+    "likelihood": true,
+    "fused": true,
+    "tiled_fused": true,
+    "confirm": true
+  },
+  "gates": {
+    "brainweb": {
+      "geometry": true,
+      "mass": false,
+      "true_only_likelihood": true,
+      "controlled_background_likelihood": true
+    },
+    "shepp_logan": {
+      "geometry": true,
+      "mass": true,
+      "true_only_likelihood": true,
+      "controlled_background_likelihood": true
+    }
+  }
+}

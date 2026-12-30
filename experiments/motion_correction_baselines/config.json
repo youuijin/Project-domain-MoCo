@@ -1,0 +1,37 @@
+{
+  "scanner": "Vision 600",
+  "tof": false,
+  "duration_s": 60,
+  "true_rate_counts_per_s": 300000,
+  "simulation_window_s": 1,
+  "maximum_motion_quadrature_step_s": 0.25,
+  "trajectory_source": "../../simulation_environment/motion/natural/config.json",
+  "phantoms": ["brainweb", "shepp_logan"],
+  "acquisition_seeds": {"sudden": 8200, "gradual": 8201, "complex": 8202},
+  "stationary_seed": 811,
+  "final_mlem_iterations": 10,
+  "baseline_1": {
+    "frame_s": 10,
+    "primary_mlem_iterations": 10,
+    "pilot_mlem_iterations": 5,
+    "registration": "multiscale NCC against the first reconstructed frame",
+    "merge": "sum aligned integrated-activity volumes"
+  },
+  "baseline_2": {
+    "label": "Park-based implementation",
+    "cod": "count-weighted geometric LOR midpoints",
+    "bilateral_time_scale_s": 2,
+    "bilateral_range_scale_noise_units": 3,
+    "minimum_segment_s": 3,
+    "adjacent_ward_chi_square_quantile": 0.999,
+    "registration_voxel_spacing_mm_approx": 4,
+    "registration_mlem_iterations": 5,
+    "mi_projection_axes_summed": ["Z", "X"],
+    "mi_histogram_bins": 32,
+    "maximum_mi_evaluations": 220,
+    "summing_tree_maximum_fan_in": 3,
+    "merge_anchor": "earliest image of each chronological node",
+    "final_reconstruction": "interval-dependent trilinear motion inside MLEM, with the transpose warp for sensitivity and backprojection"
+  },
+  "attenuation_scatter_randoms_and_ct_registration": false
+}

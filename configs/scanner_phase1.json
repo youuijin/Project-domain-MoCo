@@ -1,0 +1,13 @@
+{
+  "radius_mm": 400,
+  "num_sides": 32,
+  "endpoints_per_side": 8,
+  "rings": 32,
+  "ring_spacing_mm": 8,
+  "max_ring_difference": 31,
+  "radial_trim": 0,
+  "span": 1,
+  "angular_mashing": 1,
+  "tof": false,
+  "sinogram_axis_order": "VRP"
+}

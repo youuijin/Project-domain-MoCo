@@ -1,0 +1,21 @@
+{
+  "counts": [
+    30000,
+    300000,
+    1500000
+  ],
+  "steps": 3,
+  "proposals": [
+    4000,
+    16000,
+    32000
+  ],
+  "tokens": [
+    16,
+    64,
+    128
+  ],
+  "train_poses_per_phantom": 48,
+  "validation_poses_per_phantom": 12,
+  "seed": 62027
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "time_s": 0,
+    "translation_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "interpolation": "smooth"
+  },
+  {
+    "time_s": 1,
+    "translation_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation_deg": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "interpolation": "smooth"
+  },
+  {
+    "time_s": 3,
+    "translation_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      12
+    ],
+    "interpolation": "linear"
+  },
+  {
+    "time_s": 4,
+    "translation_mm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      12
+    ],
+    "interpolation": "smooth"
+  },
+  {
+    "time_s": 6,
+    "translation_mm": [
+      4,
+      -2,
+      1
+    ],
+    "rotation_deg": [
+      0,
+      0,
+      3
+    ],
+    "interpolation": "smooth"
+  }
+]

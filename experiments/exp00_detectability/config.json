@@ -1,0 +1,18 @@
+{
+  "mode": "pilot",
+  "seed": 20261229,
+  "pilot_durations_s": [0.1, 1, 5, 30],
+  "full_durations_s": [0.1, 0.5, 1, 2, 5, 30],
+  "pilot_translation_mm": [2, 5, 10],
+  "pilot_rotation_deg": [2, 5, 10],
+  "full_translation_mm": [1, 2, 3, 5, 10, 20],
+  "full_rotation_deg": [1, 2, 3, 5, 10, 15],
+  "motion_repetitions": 20,
+  "calibration_pairs": 200,
+  "test_pairs": 200,
+  "threshold_quantile": 0.95,
+  "pool_width": 4,
+  "minimum_profile_counts": 2,
+  "bootstrap_repetitions": 300,
+  "score_batch_pairs": 4
+}

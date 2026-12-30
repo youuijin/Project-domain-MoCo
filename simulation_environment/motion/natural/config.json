@@ -1,0 +1,330 @@
+{
+  "source": "restored archive; transition timing variants",
+  "transition_minimum_s": {
+    "sudden": 2.4,
+    "complex": 2.0
+  },
+  "playback_speed": 4,
+  "moving_frame_step_s": 0.08,
+  "scenarios": {
+    "sudden": {
+      "keyframes": [
+        {
+          "time_s": 0.0,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 38.912417748014676,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 41.31241774801468,
+          "translation_mm": [
+            4,
+            0,
+            13
+          ],
+          "rotation_deg": [
+            6,
+            0,
+            0
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 60,
+          "translation_mm": [
+            4,
+            0,
+            13
+          ],
+          "rotation_deg": [
+            6,
+            0,
+            0
+          ],
+          "interpolation": "smooth"
+        }
+      ],
+      "cases": {
+        "shepp_logan": {
+          "minimum_fov_margin_mm": 72.62291776258,
+          "peak_keyframe_activity_change_fraction": 7.137528719503017e-06,
+          "frames": 147,
+          "playback_ms": 15600
+        },
+        "brainweb": {
+          "minimum_fov_margin_mm": 43.54842173325201,
+          "peak_keyframe_activity_change_fraction": 1.8510887014322464e-06,
+          "frames": 147,
+          "playback_ms": 15600
+        }
+      }
+    },
+    "gradual": {
+      "keyframes": [
+        {
+          "time_s": 0.0,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 60,
+          "translation_mm": [
+            4,
+            0,
+            13
+          ],
+          "rotation_deg": [
+            6,
+            0,
+            0
+          ],
+          "interpolation": "smooth"
+        }
+      ],
+      "cases": {
+        "shepp_logan": {
+          "minimum_fov_margin_mm": 72.62291776258,
+          "peak_keyframe_activity_change_fraction": 7.137528719503017e-06,
+          "frames": 751,
+          "playback_ms": 15600
+        },
+        "brainweb": {
+          "minimum_fov_margin_mm": 43.54842173325201,
+          "peak_keyframe_activity_change_fraction": 1.8510887014322464e-06,
+          "frames": 751,
+          "playback_ms": 15600
+        }
+      }
+    },
+    "complex": {
+      "keyframes": [
+        {
+          "time_s": 0.0,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 8.681479392607638,
+          "translation_mm": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "rotation_deg": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 10.681479392607638,
+          "translation_mm": [
+            2.9065810287057414,
+            3.6429118591713956,
+            -7.55657649340476
+          ],
+          "rotation_deg": [
+            1.2601318954409115,
+            -3.1010788581307502,
+            -0.19902008597082635
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 19.568463036121056,
+          "translation_mm": [
+            2.9065810287057414,
+            3.6429118591713956,
+            -7.55657649340476
+          ],
+          "rotation_deg": [
+            1.2601318954409115,
+            -3.1010788581307502,
+            -0.19902008597082635
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 21.568463036121056,
+          "translation_mm": [
+            2.9065810287057414,
+            3.6429118591713956,
+            -7.55657649340476
+          ],
+          "rotation_deg": [
+            1.313811528972446,
+            -2.1829454736161513,
+            0.17929492201999614
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 32.272468426699966,
+          "translation_mm": [
+            2.9065810287057414,
+            3.6429118591713956,
+            -7.55657649340476
+          ],
+          "rotation_deg": [
+            1.313811528972446,
+            -2.1829454736161513,
+            0.17929492201999614
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 34.272468426699966,
+          "translation_mm": [
+            2.9065810287057414,
+            3.6429118591713956,
+            -7.55657649340476
+          ],
+          "rotation_deg": [
+            6.267169396920703,
+            -2.4261654305386116,
+            -1.061798129890534
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 37.3214991907159,
+          "translation_mm": [
+            2.9065810287057414,
+            3.6429118591713956,
+            -7.55657649340476
+          ],
+          "rotation_deg": [
+            6.267169396920703,
+            -2.4261654305386116,
+            -1.061798129890534
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 39.3214991907159,
+          "translation_mm": [
+            -1.116218570700029,
+            0.3357190210140031,
+            -2.5571973552721268
+          ],
+          "rotation_deg": [
+            6.267169396920703,
+            -2.4261654305386116,
+            -1.061798129890534
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 49.08970270742592,
+          "translation_mm": [
+            -1.116218570700029,
+            0.3357190210140031,
+            -2.5571973552721268
+          ],
+          "rotation_deg": [
+            6.267169396920703,
+            -2.4261654305386116,
+            -1.061798129890534
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 51.08970270742592,
+          "translation_mm": [
+            0.5488226007790686,
+            0.0197483941411708,
+            -2.955444589480156
+          ],
+          "rotation_deg": [
+            6.267169396920703,
+            -2.4261654305386116,
+            -1.061798129890534
+          ],
+          "interpolation": "smooth"
+        },
+        {
+          "time_s": 60,
+          "translation_mm": [
+            0.5488226007790686,
+            0.0197483941411708,
+            -2.955444589480156
+          ],
+          "rotation_deg": [
+            6.267169396920703,
+            -2.4261654305386116,
+            -1.061798129890534
+          ],
+          "interpolation": "smooth"
+        }
+      ],
+      "cases": {
+        "shepp_logan": {
+          "minimum_fov_margin_mm": 77.963608522465,
+          "peak_keyframe_activity_change_fraction": 3.1281434336172254e-06,
+          "frames": 231,
+          "playback_ms": 15600
+        },
+        "brainweb": {
+          "minimum_fov_margin_mm": 39.43289270546501,
+          "peak_keyframe_activity_change_fraction": 1.836341317007495e-06,
+          "frames": 231,
+          "playback_ms": 15600
+        }
+      }
+    }
+  },
+  "controls_source": "experiments/exp00_detectability/config.json",
+  "controls_transition_s": [
+    38.912417748014676,
+    41.31241774801468
+  ],
+  "controls_signed_amplitudes": [
+    -10,
+    -5,
+    -2,
+    2,
+    5,
+    10
+  ]
+}

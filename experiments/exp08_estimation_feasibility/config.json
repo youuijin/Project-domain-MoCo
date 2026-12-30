@@ -1,0 +1,15 @@
+{
+  "count": 300000,
+  "ceiling_budget": 85,
+  "optimizer": "L-BFGS-B analytic",
+  "initialization": "archived R1 feature Jacobian",
+  "census_poses": [
+    "rz_plus5",
+    "combined_2"
+  ],
+  "temporal_frames": 60,
+  "temporal_frame_s": 1,
+  "quadrature_max_step_s": 0.25,
+  "temporal_seed": 82107,
+  "alternatives_seed": 82811
+}
