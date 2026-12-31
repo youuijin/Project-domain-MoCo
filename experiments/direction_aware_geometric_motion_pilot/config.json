@@ -1,0 +1,13 @@
+{
+  "seeds": [184111, 184113, 184117],
+  "nominal_rate": 300000,
+  "counts": [150000, 300000, 1500000],
+  "steps": 800,
+  "direction_weight": 0.15,
+  "direction_weight_candidates": [0.075, 0.15, 0.225],
+  "pool_floor": 0.0001,
+  "pool_development_anchors": [0, 36, 48],
+  "pool_holdout_anchors": [120, 152, 184],
+  "projection_view_batch": 8,
+  "pose_seed": 192101
+}

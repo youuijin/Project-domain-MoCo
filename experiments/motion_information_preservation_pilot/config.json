@@ -1,0 +1,18 @@
+{
+  "seed": 184111,
+  "training_seeds": [184111, 184113, 184117],
+  "nominal_rate": 300000,
+  "nominal_counts": [150000, 300000, 1500000],
+  "information_steps_mm": [0.25, 0.5, 1.0, 2.0],
+  "diagnostic_pose_ids": [120, 152, 184],
+  "development_pose_ids": [0, 12, 24, 36, 48, 60],
+  "marker_radius_mm": 70,
+  "native_support_floors": [0, 0.00001, 0.0001, 0.001],
+  "poisson_repeats": 128,
+  "train_steps": 800,
+  "latent_dimension": 64,
+  "view_batch_size": 6,
+  "adaptation_steps": 400,
+  "sensitivity_loss_weight": 0.15,
+  "reconstruction_loss_weight": 0.35
+}

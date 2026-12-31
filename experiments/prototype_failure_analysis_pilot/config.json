@@ -1,0 +1,26 @@
+{
+  "nominal_true_per_second": 300000,
+  "background_fractions_of_prompts": [0.10, 0.20],
+  "capture_counts": [300000, 1500000],
+  "capture_magnitudes_mm": [0.25, 0.5, 1, 2, 5, 7.5, 10, 15],
+  "capture_signed_axes_per_family": 6,
+  "capture_draws": 8,
+  "confirmation_subjects": ["04", "18", "20"],
+  "confirmation_seeds": [616121, 616127],
+  "confirmation_trajectory_seed": 616031,
+  "capture_seed": 615501,
+  "training_extension_seed": 615851,
+  "transition_rms_mm": 0.25,
+  "capture_p95_limit_mm": 1.5,
+  "capture_signed_accuracy_floor": 0.9,
+  "thresholds": {
+    "minimum_sudden_gradual_p95_gain_mm": 0.15,
+    "maximum_complex_p95_loss_mm": 0.25,
+    "maximum_stationary_p95_loss_mm": 0.15,
+    "maximum_worst_condition_loss_mm": 0.15,
+    "maximum_small_rotation_sensitivity_loss": 0.05,
+    "maximum_frame_inference_ms": 10.0
+  },
+  "trial_additional_steps": 800,
+  "method_seed": 184113
+}

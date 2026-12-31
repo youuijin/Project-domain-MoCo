@@ -1,0 +1,22 @@
+{
+  "seeds": [184111, 184113, 184117],
+  "nominal_rate": 300000,
+  "counts": [150000, 300000, 1500000],
+  "pose_counts": [96, 512, 1024, 2048],
+  "coarse_cells": 13824,
+  "intermediate_layout": [12, 48, 24, 3],
+  "fine_cells": 114240,
+  "latent_dimension": 64,
+  "matched_steps": 800,
+  "scaled_512_steps": 4267,
+  "expanded_longer_steps": 8533,
+  "direction_weight": 0.15,
+  "refinement_updates": [0, 1, 2, 3],
+  "refinement_selection_quantile": 0.75,
+  "frame_seconds": 1,
+  "acquisition_seconds": 60,
+  "training_subjects": ["04", "05"],
+  "validation_subject": "06",
+  "test_subjects": ["18", "20"],
+  "pose_extension_seed": 202011
+}

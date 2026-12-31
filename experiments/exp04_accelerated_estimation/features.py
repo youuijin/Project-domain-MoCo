@@ -60,12 +60,14 @@ def normalized(raw, third=False, regional=False, total=None):
     return features
 
 
-def represent(raw):
+def represent(raw, *, allow_empty=False):
     base=np.array(normalized(raw["global"],third=True))
     result={"cod":base[:3],"covariance":base[:9],"third_order":base}
     for key in GROUP_NAMES:
         if key in raw:
-            result[key]=np.concatenate([normalized(r,regional=True,total=raw["global"][0]) for r in raw[key]])
+            result[key]=np.concatenate([
+                np.zeros(10) if allow_empty and r[0] == 0
+                else normalized(r,regional=True,total=raw["global"][0]) for r in raw[key]])
     return result
 
 
@@ -87,7 +89,7 @@ class GeometryMoments:
         self.axbasis=cp.concatenate([self.zbasis[:,:3]*(labels==i)[:,None]
                                     for labels in (self.ax,self.oblique) for i in range(3)],axis=1)
 
-    def for_sample(self,idx,counts,groups=GROUP_NAMES,order=3):
+    def for_sample(self,idx,counts,groups=GROUP_NAMES,order=3,*,allow_empty=False):
         scanner=self.scanner
         v,rem=cp.divmod(cp.asarray(idx),scanner.nr*scanner.np)
         r,p=cp.divmod(rem,scanner.np)
@@ -105,7 +107,7 @@ class GeometryMoments:
                 masks=(labels[key]()[None,:]==cp.arange(n)[:,None])*c
                 result[key]=cp.asnumpy(masks@basis[:10].T)
                 np.testing.assert_allclose(result[key][:,0].sum(),result["global"][0],rtol=2e-5)
-        return represent(result)
+        return represent(result, allow_empty=allow_empty)
 
     def for_image(self,image,distribution=False):
         result={"global":np.zeros(20)}

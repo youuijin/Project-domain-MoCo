@@ -1,0 +1,19 @@
+{
+  "seed": 173301,
+  "device": 0,
+  "counts": [150000, 300000, 1500000],
+  "nominal_rate": 300000,
+  "train_pairs": 48,
+  "validation_pairs": 12,
+  "test_anchors": 5,
+  "magnitudes_mm": [0.25, 0.5, 1, 2, 5],
+  "layouts": [[8, 8, 16, 3], [16, 6, 8, 5]],
+  "latent_dimensions": [32, 64, 128, 256],
+  "primary_dimension": 64,
+  "fit_steps": 900,
+  "probe_steps": 380,
+  "batch_size": 32,
+  "projection_view_batch": 8,
+  "roi_marker_radius_mm": 70,
+  "false_positive_rate": 0.05
+}
